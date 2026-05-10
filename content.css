@@ -1,0 +1,153 @@
+/* === U-FRET Capo Move 拡張機能のスタイル === */
+
+/* 編集モード切替の浮動ボタン */
+.ufcm-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  background: #2c7be5;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+}
+.ufcm-fab:hover { background: #1f6cd0; }
+.ufcm-fab.ufcm-active { background: #d9534f; }
+
+/* 各行に表示する [+ カポ移動] ボタン */
+.ufcm-row-btn {
+  display: none;
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  z-index: 100;
+  background: #fff;
+  color: #2c7be5;
+  border: 1px solid #2c7be5;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+}
+body.ufcm-edit-mode .ufcm-row-btn { display: inline-block; }
+.ufcm-row-btn:hover { background: #2c7be5; color: #fff; }
+
+/* 行を相対配置にしてボタンを浮かせる */
+.musical-sheet .row.chord-row.ufcm-row-anchor {
+  position: relative;
+}
+
+/* 行マーカー（カポ変更指示）バナー */
+.ufcm-marker-banner {
+  background: linear-gradient(90deg, #fff7d6 0%, #ffe9a8 100%);
+  border-left: 6px solid #f0a500;
+  border-radius: 6px;
+  padding: 8px 14px;
+  margin: 8px 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5a3d00;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+}
+.ufcm-marker-banner .ufcm-marker-icon { font-size: 18px; }
+.ufcm-marker-banner .ufcm-marker-arrow { color: #c00; font-size: 16px; }
+.ufcm-marker-banner .ufcm-marker-delta { color: #444; font-weight: 500; font-size: 12px; margin-left: auto; }
+.ufcm-marker-banner .ufcm-marker-edit {
+  background: transparent;
+  color: #5a3d00;
+  border: 1px solid #b88600;
+  border-radius: 4px;
+  padding: 1px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ufcm-marker-banner .ufcm-marker-edit:hover { background: #b88600; color: #fff; }
+
+/* 編集ダイアログ */
+.ufcm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 2147483600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ufcm-modal {
+  background: #fff;
+  border-radius: 8px;
+  width: min(420px, 92vw);
+  padding: 18px 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.3);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+  color: #222;
+}
+.ufcm-modal h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.ufcm-modal .ufcm-modal-sub {
+  font-size: 12px;
+  color: #666;
+  margin: 0 0 14px;
+  word-break: break-all;
+}
+.ufcm-modal .ufcm-row-flex {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.ufcm-modal label { font-size: 13px; }
+.ufcm-modal input[type=number] {
+  width: 64px;
+  padding: 4px 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.ufcm-modal .ufcm-hint {
+  font-size: 12px;
+  color: #888;
+}
+.ufcm-modal .ufcm-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+.ufcm-modal button {
+  border: none;
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ufcm-modal .ufcm-btn-primary { background: #2c7be5; color: #fff; }
+.ufcm-modal .ufcm-btn-primary:hover { background: #1f6cd0; }
+.ufcm-modal .ufcm-btn-danger { background: #d9534f; color: #fff; margin-right: auto; }
+.ufcm-modal .ufcm-btn-danger:hover { background: #b83632; }
+.ufcm-modal .ufcm-btn-cancel { background: #eee; color: #222; }
+.ufcm-modal .ufcm-btn-cancel:hover { background: #ddd; }
+
+/* 編集モード中、ターゲットになる行をうっすら強調 */
+body.ufcm-edit-mode .musical-sheet .row.chord-row.ufcm-row-anchor:hover {
+  outline: 1px dashed rgba(44, 123, 229, 0.5);
+}
+
+/* マーカー有効行の左ボーダー */
+.musical-sheet .row.chord-row.ufcm-marked {
+  border-left: 3px solid #f0a500;
+}

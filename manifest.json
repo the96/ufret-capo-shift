@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "U-FRET Capo Move",
+  "version": "0.1.0",
+  "description": "U-FRETの曲ページに、転調にあわせたカポ移動の指示を行ごとに設定・表示できる機能を追加します。",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.ufret.jp/song.php*",
+    "https://ufret.jp/song.php*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.ufret.jp/song.php*",
+        "https://ufret.jp/song.php*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
